@@ -1,0 +1,34 @@
+{
+  "format": "veeam-port-planer",
+  "formatVersion": 5,
+  "_kommentar": "Beispiel: Syslog-/SIEM-Server als eigene Komponente (Import-Modus: Zusammenführen)",
+  "gruppen": [
+    { "id": "monitoring", "name": "Monitoring & SIEM", "farbe": "#7b341e" }
+  ],
+  "komponenten": [
+    { "typ": "siem", "name": "Syslog-/SIEM-Server", "gruppe": "monitoring", "icon": "monitor",
+      "verfuegbar": ["12", "13.0", "13", "13.2"] }
+  ],
+  "regeln": [
+    { "id": "siem-vbr-514", "von": "vbr", "nach": "siem", "protokoll": "TCP/UDP", "ports": "514",
+      "beschreibung": "Event-Weiterleitung an den Syslog-Server (UDP oder TCP)",
+      "versionen": ["12", "13.0", "13", "13.2"],
+      "hinweis": "Standardport, im Backup-Server änderbar; je nach gewählter Übertragung nur UDP oder nur TCP",
+      "anwendungsfall": "Sicherheits- und Ereignis-Monitoring (SIEM)",
+      "doku": "https://helpcenter.veeam.com/docs/vbr/userguide/syslog_servers_add.html?ver=13",
+      "doku12": "https://helpcenter.veeam.com/archive/backup/120/vsphere/syslog_servers_add.html" },
+    { "id": "siem-vbr-6514", "von": "vbr", "nach": "siem", "protokoll": "TCP", "ports": "6514",
+      "beschreibung": "Event-Weiterleitung an den Syslog-Server (TLS)",
+      "versionen": ["12", "13.0", "13", "13.2"],
+      "hinweis": "nur bei Übertragung per TLS",
+      "anwendungsfall": "Sicherheits- und Ereignis-Monitoring (SIEM)",
+      "doku": "https://helpcenter.veeam.com/docs/vbr/userguide/syslog_servers_add.html?ver=13",
+      "doku12": "https://helpcenter.veeam.com/archive/backup/120/vsphere/syslog_servers_add.html" },
+    { "id": "siem-via-514", "von": "via", "nach": "siem", "protokoll": "TCP/UDP", "ports": "514",
+      "beschreibung": "Weiterleitung der System-Logs der Infrastructure Appliance",
+      "versionen": ["13.0", "13", "13.2"],
+      "hinweis": "nur wenn Syslog-Weiterleitung für die Appliances aktiviert ist; bei TLS stattdessen TCP 6514",
+      "anwendungsfall": "Sicherheits- und Ereignis-Monitoring (SIEM)",
+      "doku": "https://helpcenter.veeam.com/docs/vbr/userguide/configure_rsyslog.html?ver=13" }
+  ]
+}
